@@ -97,6 +97,35 @@ describe("[MER] Vista Modelo tests", () => {
         expect(vistaEditorMER.modeloER.entidades[0].nombre()).toEqual("Marinero");
     });
 
+    it("Cuando se escribe un espacio en el nombre de una entidad, entonces se escribe un guion bajo", () => {
+        const campoNombre = campoNombreDe(getElementoEntidades()[0]);
+        campoNombre.setSelectionRange(campoNombre.value.length, campoNombre.value.length);
+
+        campoNombre.dispatchEvent(new InputEvent("beforeinput", {
+            data: " ",
+            inputType: "insertText",
+            bubbles: true,
+            cancelable: true
+        }));
+
+        expect(vistaEditorMER.modeloER.entidades[0].nombre()).toEqual("Pirata_");
+    });
+
+    it("Cuando se pega un texto con espacios en el nombre de una entidad, entonces los espacios se pegan como guiones bajos", () => {
+        const campoNombre = campoNombreDe(getElementoEntidades()[0]);
+
+        campoNombre.setSelectionRange(campoNombre.value.length, campoNombre.value.length);
+        const portapapeles = new DataTransfer();
+        portapapeles.setData("text/plain", " Fantasma");
+        campoNombre.dispatchEvent(new ClipboardEvent("paste", {
+            clipboardData: portapapeles,
+            bubbles: true,
+            cancelable: true
+        }));
+
+        expect(vistaEditorMER.modeloER.entidades[0].nombre()).toEqual("Pirata_Fantasma");
+    });
+
     it("Cuando se escribe un nombre en la entidad creada, el modelo se actualiza correctamente", async () => {
         realizarGestoParaAgregarEntidadLlamadaEn("Marinero", elementoRaiz, coordenada(100, 100));
         const elementoEntidades = getElementoEntidades();
