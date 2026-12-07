@@ -1350,6 +1350,45 @@ line:not(.linea-feedback) {
   }
 }
 
+.modal-confirmacion-boton--guardar {
+  border-color: var(--color-acento);
+  background: var(--color-acento);
+  color: var(--color-texto-claro);
+
+  &:hover {
+    background: var(--color-acento-hover);
+  }
+}
+
+.modal-nuevo-trabajo {
+  width: 30rem;
+
+  .modal-confirmacion-mensaje {
+    padding-top: 0;
+  }
+
+  .modal-confirmacion-boton {
+    white-space: nowrap;
+  }
+
+  .modal-confirmacion-boton--confirmar {
+    margin-right: auto;
+  }
+}
+
+.modal-nuevo-trabajo-titulo {
+  margin: 0;
+  padding: 1.5rem 1.5rem 0.5rem;
+  color: var(--color-texto);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.modal-nuevo-trabajo-nombre {
+  display: flex;
+  padding: 0 1.5rem 1.25rem;
+}
+
 .modal-confirmacion-boton--confirmar {
   border-color: var(--color-peligro-borde);
   background: var(--color-peligro-fondo);

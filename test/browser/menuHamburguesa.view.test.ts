@@ -1,5 +1,5 @@
 import {beforeEach, describe, expect, it} from "vitest";
-import {fireEvent, screen} from "@testing-library/dom";
+import {fireEvent, screen, within} from "@testing-library/dom";
 import {init} from "../../src/vista";
 import {Entidad} from "../../src/modelo/entidad";
 import {coordenada} from "../../src/posicion";
@@ -13,13 +13,24 @@ function importarArchivoCon(contenido: string): void {
     fireEvent.change(input, {target: {files: [archivo]}});
 }
 
-describe("[Trabajos] Importación de un archivo inválido", () => {
+async function empezarNuevoTrabajo(): Promise<void> {
+    const menúMER = document.querySelector<HTMLElement>("#vista-mer")!;
+    fireEvent.click(within(menúMER).getByRole("button", {name: "Menú de opciones"}));
+    fireEvent.click(await within(menúMER).findByRole("button", {name: "Nuevo trabajo"}));
+}
+
+function textoDeLosEditores(): string {
+    return [...document.querySelectorAll("#vista-mr .cm-content")].map(editor => editor.textContent).join("");
+}
+
+describe("[Trabajos] Menú de opciones", () => {
     beforeEach(() => {
         document.body.innerHTML = "";
+        localStorage.clear();
         const elementoRaíz = document.createElement("div");
         document.body.appendChild(elementoRaíz);
 
-        init(elementoRaíz, [new Entidad("PIRATA", [], coordenada(10, 10))], []);
+        init(elementoRaíz, [new Entidad("PIRATA", [], coordenada(10, 10))], [], "PIRATA < nombre(PK) >", "PIRATA");
     });
 
     it("Informa el error si el archivo no contiene un JSON", async () => {
@@ -53,5 +64,32 @@ describe("[Trabajos] Importación de un archivo inválido", () => {
 
         await screen.findByText(MENSAJE_DE_ERROR);
         expect(document.querySelectorAll(".entidad")).toHaveLength(1);
+    });
+
+    it("Al no guardar, se vacían el MER, el MR y el AR", async () => {
+        await empezarNuevoTrabajo();
+        fireEvent.click(screen.getByRole("button", {name: "No guardar"}));
+
+        expect(document.querySelectorAll(".entidad")).toHaveLength(0);
+        expect(textoDeLosEditores()).toEqual("");
+    });
+
+    it("Al guardar y empezar, el trabajo actual queda en Mis trabajos con su nombre y se empieza uno vacío", async () => {
+        await empezarNuevoTrabajo();
+        fireEvent.input(screen.getByPlaceholderText("Nombre del trabajo..."), {target: {value: "Piratas"}});
+        fireEvent.click(screen.getByRole("button", {name: "Guardar y empezar"}));
+
+        const [trabajoGuardado] = JSON.parse(localStorage.getItem("momodelo_area_de_trabajo")!).trabajos;
+        expect(trabajoGuardado.nombre).toEqual("Piratas");
+        expect(trabajoGuardado.datos.mr).toEqual("PIRATA < nombre(PK) >");
+        expect(document.querySelectorAll(".entidad")).toHaveLength(0);
+    });
+
+    it("Al cancelar, se conserva el trabajo actual", async () => {
+        await empezarNuevoTrabajo();
+        fireEvent.click(screen.getByRole("button", {name: "Cancelar"}));
+
+        expect(document.querySelectorAll(".entidad")).toHaveLength(1);
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 });

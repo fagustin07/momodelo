@@ -7,6 +7,7 @@ import {ModeloER} from "../servicios/modeloER.ts";
 import {Entidad} from "../modelo/entidad.ts";
 import {Relacion} from "../modelo/relacion.ts";
 import {renderizarToast} from "./toast.ts";
+import {mostrarModalNuevoTrabajo} from "./modalNuevoTrabajo.ts";
 
 export interface ProveedorDeTrabajo {
     getModeloER(): ModeloER | null;
@@ -97,6 +98,12 @@ export class MenuHamburguesa {
     }
 
     private _crearMenuDesplegable(): HTMLElement {
+        const botonNuevo = createElement("button", {
+            className: "menu-item",
+            textContent: "Nuevo trabajo",
+            onclick: () => this._empezarNuevoTrabajo()
+        });
+
         const botonExportar = createElement("button", {
             className: "menu-item",
             textContent: "Exportar trabajo",
@@ -117,7 +124,7 @@ export class MenuHamburguesa {
 
         return createElement("div", {
             className: "menu-hamburguesa-desplegable"
-        }, [botonMisTrabajos, botonExportar, botonImportar]);
+        }, [botonNuevo, botonMisTrabajos, botonExportar, botonImportar]);
     }
 
     private _toggleMenu(e: MouseEvent): void {
@@ -147,9 +154,7 @@ export class MenuHamburguesa {
         this._cerrarMenu();
         this._proveedor.cancelarInteraccion();
 
-        const modeloER = this._proveedor.getModeloER() ?? new ModeloER([], []);
-        const json = exportar(modeloER, this._proveedor.getTextoMR(), this._proveedor.getTextoAR());
-        const blob = new Blob([JSON.stringify(json, null, 2)], {type: "application/json"});
+        const blob = new Blob([JSON.stringify(this._trabajoActual(), null, 2)], {type: "application/json"});
         const url = URL.createObjectURL(blob);
 
         const timestamp = new Date().toISOString()
@@ -162,6 +167,29 @@ export class MenuHamburguesa {
         a.download = `Momodelo_${timestamp}.json`;
         a.click();
         URL.revokeObjectURL(url);
+    }
+
+    private _empezarNuevoTrabajo(): void {
+        this._cerrarMenu();
+        this._proveedor.cancelarInteraccion();
+        mostrarModalNuevoTrabajo({
+            alGuardarYEmpezar: nombre => {
+                this._almacenamiento.guardarTrabajo(nombre, this._trabajoActual());
+                this._vaciarTrabajo();
+            },
+            alEmpezarSinGuardar: () => this._vaciarTrabajo(),
+        });
+    }
+
+    private _trabajoActual(): JsonModelo {
+        const modeloER = this._proveedor.getModeloER() ?? new ModeloER([], []);
+        return exportar(modeloER, this._proveedor.getTextoMR(), this._proveedor.getTextoAR());
+    }
+
+    private _vaciarTrabajo(): void {
+        this._proveedor.reemplazarModelo([], []);
+        this._proveedor.setTextoMR("");
+        this._proveedor.setTextoAR("");
     }
 
     private _importarTrabajo(): void {
