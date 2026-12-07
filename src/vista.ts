@@ -6,6 +6,7 @@ import {VistaEditorMR} from "./vista/vistaEditorMR.ts";
 import {createElement} from "./vista/dom/createElement.ts";
 import {GestorModulos} from "./vista/gestorModulos.ts";
 import {ProveedorDeTrabajo} from "./componentes/menuHamburguesa.ts";
+import {AlmacenamientoLocal} from "./servicios/almacenamientoLocal.ts";
 
 function crearElementoSvgParaRelaciones() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -17,7 +18,7 @@ function crearElementoSvgParaRelaciones() {
     return svg;
 }
 
-export function init(elementoRaíz: HTMLElement, entidadesEnModelo: Entidad[], relaciones: Relacion[], textoMRInicial: string = "", textoARInicial: string = "") {
+export function init(elementoRaíz: HTMLElement, entidadesEnModelo: Entidad[], relaciones: Relacion[], textoMRInicial: string = "", textoARInicial: string = "", almacenamiento: AlmacenamientoLocal = new AlmacenamientoLocal()) {
     const elementoContenedorMER = createElement("section", {id: "vista-mer"});
     const elementoContenedorMR = createElement("section", {id: "vista-mr"});
 
@@ -48,8 +49,8 @@ export function init(elementoRaíz: HTMLElement, entidadesEnModelo: Entidad[], r
         hayInteraccionEnProceso: () => false,
     };
 
-    vistaMER = new VistaEditorMER(new ModeloER(entidadesEnModelo, relaciones), elementoContenedorMER, crearElementoSvgParaRelaciones(), proveedorParaMER);
-    vistaEditorMR = new VistaEditorMR(elementoContenedorMR, proveedorParaMR);
+    vistaMER = new VistaEditorMER(new ModeloER(entidadesEnModelo, relaciones), elementoContenedorMER, crearElementoSvgParaRelaciones(), proveedorParaMER, almacenamiento);
+    vistaEditorMR = new VistaEditorMR(elementoContenedorMR, proveedorParaMR, almacenamiento);
 
     if (textoMRInicial) vistaEditorMR.setTextoMR(textoMRInicial);
     if (textoARInicial) vistaEditorMR.setTextoAR(textoARInicial);

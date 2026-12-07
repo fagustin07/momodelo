@@ -3,6 +3,7 @@ import {fireEvent, screen, within} from "@testing-library/dom";
 import {init} from "../../src/vista";
 import {Entidad} from "../../src/modelo/entidad";
 import {coordenada} from "../../src/posicion";
+import {AlmacenamientoEnMemoria, AlmacenamientoLocal} from "../../src/servicios/almacenamientoLocal";
 import "../../src/style.css";
 
 const MENSAJE_DE_ERROR = "No se pudo importar el trabajo porque el archivo no es válido.";
@@ -24,13 +25,15 @@ function textoDeLosEditores(): string {
 }
 
 describe("[Trabajos] Menú de opciones", () => {
+    let almacenamiento: AlmacenamientoLocal;
+
     beforeEach(() => {
         document.body.innerHTML = "";
-        localStorage.clear();
+        almacenamiento = new AlmacenamientoLocal(new AlmacenamientoEnMemoria());
         const elementoRaíz = document.createElement("div");
         document.body.appendChild(elementoRaíz);
 
-        init(elementoRaíz, [new Entidad("PIRATA", [], coordenada(10, 10))], [], "PIRATA < nombre(PK) >", "PIRATA");
+        init(elementoRaíz, [new Entidad("PIRATA", [], coordenada(10, 10))], [], "PIRATA < nombre(PK) >", "PIRATA", almacenamiento);
     });
 
     it("Informa el error si el archivo no contiene un JSON", async () => {
@@ -79,7 +82,7 @@ describe("[Trabajos] Menú de opciones", () => {
         fireEvent.input(screen.getByPlaceholderText("Nombre del trabajo..."), {target: {value: "Piratas"}});
         fireEvent.click(screen.getByRole("button", {name: "Guardar y empezar"}));
 
-        const [trabajoGuardado] = JSON.parse(localStorage.getItem("momodelo_area_de_trabajo")!).trabajos;
+        const [trabajoGuardado] = almacenamiento.listarTrabajos();
         expect(trabajoGuardado.nombre).toEqual("Piratas");
         expect(trabajoGuardado.datos.mr).toEqual("PIRATA < nombre(PK) >");
         expect(document.querySelectorAll(".entidad")).toHaveLength(0);

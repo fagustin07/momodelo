@@ -1,18 +1,6 @@
 import {describe, expect, it} from "vitest";
-import {Almacenamiento, AlmacenamientoLocal} from "../../src/servicios/almacenamientoLocal.ts";
+import {AlmacenamientoEnMemoria, AlmacenamientoLocal} from "../../src/servicios/almacenamientoLocal.ts";
 import {JsonModelo} from "../../src/servicios/exportador.ts";
-
-class AlmacenamientoEnMemoria implements Almacenamiento {
-    private readonly _datos = new Map<string, string>();
-
-    getItem(clave: string): string | null {
-        return this._datos.get(clave) ?? null;
-    }
-
-    setItem(clave: string, valor: string): void {
-        this._datos.set(clave, valor);
-    }
-}
 
 const modeloVacio = (): JsonModelo => ({
     entidades: [],

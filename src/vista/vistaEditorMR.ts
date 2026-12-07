@@ -10,6 +10,7 @@ import {ModeloRelacionalMaterializado} from "../mr/modeloRelacionalMaterializado
 import {ResultadoConsulta} from "../ar/resultadoConsulta.ts";
 import {VistaEditorAR} from "./vistaEditorAR.ts";
 import {MenuHamburguesa, ProveedorDeTrabajo} from "../componentes/menuHamburguesa.ts";
+import {AlmacenamientoLocal} from "../servicios/almacenamientoLocal.ts";
 import {generarExtensionesMR} from "./codeMirror/extensiones.ts";
 import {renderizarToast} from "../componentes/toast.ts";
 
@@ -24,7 +25,7 @@ export class VistaEditorMR {
     private _modeloMaterializado: ModeloRelacionalMaterializado | null = null;
     private readonly _menuHamburguesa: MenuHamburguesa;
 
-    constructor(contenedor: HTMLElement, proveedorMenu: ProveedorDeTrabajo) {
+    constructor(contenedor: HTMLElement, proveedorMenu: ProveedorDeTrabajo, almacenamiento: AlmacenamientoLocal) {
         this._elementoRaíz = contenedor;
 
         const mrWrapper = createElement("div", {className: "mr-codemirror-wrapper"});
@@ -34,7 +35,7 @@ export class VistaEditorMR {
 
         this._editorAR = new VistaEditorAR(() => this._ejecutar());
 
-        this._menuHamburguesa = new MenuHamburguesa(proveedorMenu);
+        this._menuHamburguesa = new MenuHamburguesa(proveedorMenu, almacenamiento);
 
         const izquierdaTopbar = createElement("div", {className: "mr-topbar-izquierda"}, [
             createElement("span", {className: "mr-topbar-titulo", textContent: "Momodelo"}),

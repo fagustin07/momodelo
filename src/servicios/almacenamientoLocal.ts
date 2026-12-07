@@ -21,6 +21,18 @@ export interface Almacenamiento {
     setItem(clave: string, valor: string): void;
 }
 
+export class AlmacenamientoEnMemoria implements Almacenamiento {
+    private readonly _datos = new Map<string, string>();
+
+    getItem(clave: string): string | null {
+        return this._datos.get(clave) ?? null;
+    }
+
+    setItem(clave: string, valor: string): void {
+        this._datos.set(clave, valor);
+    }
+}
+
 export class AlmacenamientoLocal {
     private readonly _almacenamiento: Almacenamiento;
 

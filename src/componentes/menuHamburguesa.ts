@@ -29,9 +29,9 @@ export class MenuHamburguesa {
     private readonly _modalMisTrabajos: ModalMisTrabajos;
     private _menuAbierto = false;
 
-    constructor(proveedor: ProveedorDeTrabajo) {
+    constructor(proveedor: ProveedorDeTrabajo, almacenamiento: AlmacenamientoLocal) {
         this._proveedor = proveedor;
-        this._almacenamiento = new AlmacenamientoLocal();
+        this._almacenamiento = almacenamiento;
         this._modalMisTrabajos = new ModalMisTrabajos(proveedor, this._almacenamiento);
 
         this._inputJson = createElement("input", {

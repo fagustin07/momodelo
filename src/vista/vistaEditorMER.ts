@@ -20,6 +20,7 @@ import {handlearError} from "../servicios/handlearError.ts";
 import {generarBarraDeInteracciones} from "../topbar.ts";
 import {InspectorElementos} from "./inspectorElementos.ts";
 import {MenuHamburguesa, ProveedorDeTrabajo} from "../componentes/menuHamburguesa.ts";
+import {AlmacenamientoLocal} from "../servicios/almacenamientoLocal.ts";
 import {Cardinalidad, TipoAtributo, TipoRelacion} from "../tipos/tipos.ts";
 import {EliminarRelacionIdentificadoraError, MomodeloLogicaError} from "../servicios/errores.ts";
 import {VistaLineaCreandoRelacion} from "./vistaLineaCreandoRelacion.ts";
@@ -47,7 +48,7 @@ export class VistaEditorMER {
 
     private _lineaCreandoRelacion: VistaLineaCreandoRelacion | null = null;
 
-    constructor(modelador: ModeloER, elementoRaiz: HTMLElement, elementoSvg: SVGElement, proveedorMenu: ProveedorDeTrabajo) {
+    constructor(modelador: ModeloER, elementoRaiz: HTMLElement, elementoSvg: SVGElement, proveedorMenu: ProveedorDeTrabajo, almacenamiento: AlmacenamientoLocal = new AlmacenamientoLocal()) {
         this.modeloER = modelador;
         this._elementoRaíz = elementoRaiz;
         this._elementoSvg = elementoSvg;
@@ -95,7 +96,7 @@ export class VistaEditorMER {
         });
         elementoRaiz.prepend(this._etiqueta);
 
-        this._menuHamburguesa = new MenuHamburguesa(proveedorMenu);
+        this._menuHamburguesa = new MenuHamburguesa(proveedorMenu, almacenamiento);
         this._menuHamburguesa.representarseEn(elementoRaiz);
 
         this._interacción = new SinInteracción(this);
