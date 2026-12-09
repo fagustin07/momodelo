@@ -148,7 +148,7 @@ export class VistaEntidad extends VistaElementoMER<Entidad> {
             createElement("button", {
                 textContent: "+",
                 title: "Agregar atributo",
-                onclick: (evento: PointerEvent) => {
+                onclick: (evento: MouseEvent) => {
                     evento.stopPropagation();
                     this._vistaEditorMER.emitirCreacionDeAtributoEn(this._entidad);
                 }

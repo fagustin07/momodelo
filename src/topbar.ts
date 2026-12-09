@@ -72,7 +72,7 @@ function handlearBotonPresionado(boton: HTMLButtonElement, vistaEditorMER: Vista
 function botonCrearEntidad(vistaEditorMER: VistaEditorMER) {
     return {
         textContent: "+Entidad",
-        onclick: (evento: PointerEvent) =>
+        onclick: (evento: MouseEvent) =>
             handlearBotonPresionado(evento.currentTarget as HTMLButtonElement, vistaEditorMER,
                 () => vistaEditorMER.solicitudCrearEntidad(),
             ),
@@ -82,7 +82,7 @@ function botonCrearEntidad(vistaEditorMER: VistaEditorMER) {
 function botonCrearAtributo(vistaEditorMER: VistaEditorMER) {
     return {
         textContent: "+Atributo",
-        onclick: (evento: PointerEvent) =>
+        onclick: (evento: MouseEvent) =>
             handlearBotonPresionado(evento.currentTarget as HTMLButtonElement, vistaEditorMER,
                 () => vistaEditorMER.solicitudCrearAtributo(),
             ),
@@ -92,7 +92,7 @@ function botonCrearAtributo(vistaEditorMER: VistaEditorMER) {
 function botonCrearRelacion(elementoRaiz: HTMLElement, vistaEditorMER: VistaEditorMER) {
     return {
         textContent: "+Relacion",
-        onclick: (evento: PointerEvent) =>
+        onclick: (evento: MouseEvent) =>
             handlearBotonPresionado(evento.currentTarget as HTMLButtonElement, vistaEditorMER, () => {
                 vistaEditorMER.solicitudCrearRelacion();
             }),
@@ -102,7 +102,7 @@ function botonCrearRelacion(elementoRaiz: HTMLElement, vistaEditorMER: VistaEdit
 function botonBorrar(vistaEditorMER: VistaEditorMER) {
     return {
         textContent: "Borrar",
-        onclick: (evento: PointerEvent) =>
+        onclick: (evento: MouseEvent) =>
             handlearBotonPresionado(evento.currentTarget as HTMLButtonElement, vistaEditorMER, () =>
                 vistaEditorMER.solicitudDeBorrado()
             ),

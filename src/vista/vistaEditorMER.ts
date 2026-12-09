@@ -77,7 +77,7 @@ export class VistaEditorMER {
             }
         });
 
-        elementoRaiz.addEventListener("click", (evento: PointerEvent) => {
+        elementoRaiz.addEventListener("click", (evento: MouseEvent) => {
             if (evento.target !== elementoRaiz) return;
             this._interacción.clickEnDiagrama(this, coordenada(evento.offsetX, evento.offsetY), this._posicionActualVista);
         });
