@@ -43,6 +43,13 @@ export class InspectorElementos {
             TemplateInspector
                 .puedeHacerseCargoDe(this.vistaEditor, elemento)!
                 .representarseEn(this._contenedor);
+
+        const botonBorrar = createElement("button", {
+            className: "inspector-boton-borrar",
+            title: "Borrar elemento seleccionado",
+            onclick: () => this.vistaEditor.borrarSeleccionado(),
+        }, ["Borrar ", createElement("span", {className: "inspector-atajo", textContent: "(Ctrl+Supr)"})]);
+        this._contenedor.append(createElement("div", {className: "inspector-separador"}), botonBorrar);
     }
 
     actualizarInput(nuevoNombre: string): void {

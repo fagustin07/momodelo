@@ -804,6 +804,34 @@ line:not(.linea-feedback) {
   cursor: pointer;
 }
 
+.inspector-boton-borrar {
+  display: block;
+  margin: 0.75rem auto 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--color-peligro-borde);
+  background-color: var(--color-peligro-fondo);
+  color: var(--color-peligro-activo);
+  font-size: 0.8rem;
+  font-family: sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+
+  &:hover {
+    background-color: var(--color-peligro-fondo-hover);
+    border-color: var(--color-peligro-borde);
+  }
+
+  &:active {
+    background-color: var(--color-peligro-borde);
+  }
+}
+
+.inspector-atajo {
+  text-transform: none;
+}
+
 #panel-inspector {
   position: fixed;
   right: 0;

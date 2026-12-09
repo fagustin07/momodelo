@@ -51,6 +51,11 @@ function getTítuloInspector(): string {
     return within(inspector).getByTitle<HTMLElement>("Tipo Elemento Inspeccionado").textContent!;
 }
 
+function getBotonBorrarInspector(): HTMLButtonElement {
+    const inspector = document.getElementById("panel-inspector")!;
+    return within(inspector).getByTitle<HTMLButtonElement>("Borrar elemento seleccionado");
+}
+
 function elInspectorEstáVisible(): boolean {
     const inspector = document.getElementById("panel-inspector");
     if (!inspector) return false;
@@ -142,6 +147,33 @@ describe("[MER] Inspector de Elementos", () => {
         fireEvent.keyDown(elementoRaíz, { key: 'Escape' });
 
         expect(elInspectorEstáVisible()).toBeFalsy;
+    });
+
+    it("Al presionar Borrar en el Inspector con un Atributo seleccionado, entonces se borra solo el atributo", () => {
+        const [elementoPirata] = getElementoEntidades();
+        const inputAtributo = agregarAtributoEn(elementoPirata, "Parche");
+        fireEvent.click(inputAtributo);
+
+        fireEvent.click(getBotonBorrarInspector());
+
+        expect(entidadPirata.atributos()).toHaveLength(1);
+        expect(elInspectorEstáVisible()).toBeFalsy();
+    });
+
+    it("Al presionar Borrar en el Inspector con una Relación seleccionada, entonces se borra la relación", () => {
+        const [inputRelacion] = getInputRelaciones();
+        fireEvent.click(inputRelacion);
+
+        fireEvent.click(getBotonBorrarInspector());
+
+        expect(getInputRelaciones()).toHaveLength(0);
+    });
+
+    it("El botón Borrar del Inspector muestra su atajo de teclado", () => {
+        const [elementoPirata] = getElementoEntidades();
+        fireEvent.click(elementoPirata);
+
+        expect(getBotonBorrarInspector().textContent).toBe("Borrar (Ctrl+Supr)");
     });
 
     it("Renombrar Entidad desde el Inspector actualiza la Vista y el Modelo", () => {

@@ -45,7 +45,7 @@ function getGrupoRelacionDe(inputRelacion: HTMLInputElement): SVGGElement {
 }
 
 function realizarGestoEliminarSobre(elemento: HTMLElement) {
-    const botonBorrar = screen.getByRole('button', {name: /borrar/i});
+    const botonBorrar = screen.getByRole('button', {name: "Borrar"});
     fireEvent.click(botonBorrar);
     fireEvent.click(elemento);
 

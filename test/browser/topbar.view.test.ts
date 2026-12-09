@@ -76,7 +76,7 @@ describe("[MER] Barra de Interacciones", () => {
 
     it("Solo un botón puede estar activo a la vez", () => {
         const botónRelación = screen.getByRole("button", { name: /\+relacion/i });
-        const botónBorrar = screen.getByRole("button", { name: /borrar/i });
+        const botónBorrar = screen.getByRole("button", { name: "Borrar" });
         fireEvent.click(botónRelación);
 
         fireEvent.click(botónBorrar);
@@ -99,7 +99,7 @@ describe("[MER] Barra de Interacciones", () => {
 
     it("Al querer borrar una entidad con elementos asociados, se levanta una modal de confirmación de acción", () => {
         vistaEditorMER.emitirCreacionDeAtributoEn(personaje, "ID");
-        const botónBorrar = screen.getByRole("button", {name: /borrar/i});
+        const botónBorrar = screen.getByRole("button", {name: "Borrar"});
         fireEvent.click(botónBorrar);
         fireEvent.click(getElementoEntidades()[0]);
 
@@ -111,7 +111,7 @@ describe("[MER] Barra de Interacciones", () => {
 
     it("Se cancela la acción de borrar una la entidad si se cancela la acción", () => {
         vistaEditorMER.emitirCreacionDeAtributoEn(personaje, "ID");
-        const botónBorrar = screen.getByRole("button", {name: /borrar/i});
+        const botónBorrar = screen.getByRole("button", {name: "Borrar"});
         fireEvent.click(botónBorrar);
         fireEvent.click(getElementoEntidades()[0]);
 
@@ -124,7 +124,7 @@ describe("[MER] Barra de Interacciones", () => {
 
     it("Se borra efectivamente una entidad con elementos asociados si se confirma la acción", () => {
         vistaEditorMER.emitirCreacionDeAtributoEn(personaje, "ID");
-        const botónBorrar = screen.getByRole("button", {name: /borrar/i});
+        const botónBorrar = screen.getByRole("button", {name: "Borrar"});
         fireEvent.click(botónBorrar);
         fireEvent.click(getElementoEntidades()[0]);
         fireEvent.click(screen.getByRole("button", {name: /confirmar/i}));
@@ -135,7 +135,7 @@ describe("[MER] Barra de Interacciones", () => {
     });
 
     it("Al querer borrar una entidad sin elementos asociados se borra directamente sin confirmación", () => {
-        const botónBorrar = screen.getByRole("button", {name: /borrar/i});
+        const botónBorrar = screen.getByRole("button", {name: "Borrar"});
         fireEvent.click(botónBorrar);
         fireEvent.click(getElementoEntidades()[0]);
 

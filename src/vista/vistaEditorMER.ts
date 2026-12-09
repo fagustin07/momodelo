@@ -200,6 +200,11 @@ export class VistaEditorMER {
     borrarSeleccionadoConAtajo(evento: KeyboardEvent): void {
         if (!evento.ctrlKey || evento.key !== "Delete" || !this._elementoSeleccionado) return;
         evento.preventDefault();
+        this.borrarSeleccionado();
+    }
+
+    borrarSeleccionado(): void {
+        if (!this._elementoSeleccionado) return;
         this._borrarElemento(this._elementoSeleccionado);
     }
 
