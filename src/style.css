@@ -838,6 +838,7 @@ line:not(.linea-feedback) {
   top: 0;
   width: 20vw;
   height: 100vh;
+  box-sizing: border-box;
   overflow-y: auto;
 
   background: rgba(255, 255, 255, 0.9);
