@@ -27,6 +27,7 @@ import {VistaLineaCreandoRelacion} from "./vistaLineaCreandoRelacion.ts";
 import {SeleccionandoEntidadParaAtributo} from "./interacciones/seleccionandoEntidadParaAtributo.ts";
 import {mostrarConfirmaciónParaEliminarEntidad} from "../componentes/modalConfirmacionEliminarEntidad.ts";
 import {createElement} from "./dom/createElement.ts";
+import {ReemplazoDeEspaciosEnNombres} from "./dom/reemplazoDeEspaciosEnNombres.ts";
 
 export class VistaEditorMER {
     modeloER: ModeloER;
@@ -53,7 +54,7 @@ export class VistaEditorMER {
         this._elementoRaíz = elementoRaiz;
         this._elementoSvg = elementoSvg;
         this._inspector = new InspectorElementos(this._elementoRaíz, this);
-        this._reemplazarEspaciosEnLosNombres();
+        new ReemplazoDeEspaciosEnNombres(this._elementoRaíz).activar();
 
         document.addEventListener('keydown', (evento: KeyboardEvent) => {
             if (evento.key === "Escape") {
@@ -608,34 +609,4 @@ export class VistaEditorMER {
         this._relacionesVisuales.get(relacion)?.actualizarNombre?.();
         this._inspector.actualizarInput(relacion.nombre());
     }
-
-    private _reemplazarEspaciosEnLosNombres(): void {
-        this._elementoRaíz.addEventListener("beforeinput", (evento: InputEvent) => {
-            if (!esCampoDeNombre(evento.target) || !tieneEspacios(evento.data)) return;
-            evento.preventDefault();
-            pegarEn(evento.target, conGuionesBajos(evento.data!));
-        });
-        this._elementoRaíz.addEventListener("paste", (evento: ClipboardEvent) => {
-            if (!esCampoDeNombre(evento.target)) return;
-            evento.preventDefault();
-            pegarEn(evento.target, conGuionesBajos(evento.clipboardData?.getData("text") ?? ""));
-        });
-    }
-}
-
-function esCampoDeNombre(elemento: EventTarget | null): elemento is HTMLInputElement {
-    return elemento instanceof HTMLInputElement;
-}
-
-function tieneEspacios(texto: string | null): boolean {
-    return /\s/.test(texto ?? "");
-}
-
-function conGuionesBajos(texto: string): string {
-    return texto.replace(/\s/g, "_");
-}
-
-function pegarEn(campo: HTMLInputElement, texto: string): void {
-    campo.setRangeText(texto, campo.selectionStart ?? 0, campo.selectionEnd ?? 0, "end");
-    campo.dispatchEvent(new Event("input", {bubbles: true}));
 }
