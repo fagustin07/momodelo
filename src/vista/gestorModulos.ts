@@ -35,6 +35,10 @@ export class GestorModulos {
                 this._vistaMR.setModeloER(this._vistaMER.modeloER);
         });
 
+        document.addEventListener("keydown", (evento: KeyboardEvent) => {
+            if (this._modoActivo === "MER") this._vistaMER.borrarSeleccionadoConAtajo(evento);
+        });
+
         this._elementoNavegación = this._crearNavegación();
         this._elementoRaíz.append(this._elementoNavegación);
 

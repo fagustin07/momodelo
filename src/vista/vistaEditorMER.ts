@@ -57,10 +57,7 @@ export class VistaEditorMER {
         new ReemplazoDeEspaciosEnNombres(this._elementoRaíz).activar();
 
         document.addEventListener('keydown', (evento: KeyboardEvent) => {
-            if (evento.key === "Escape") {
-                this.finalizarInteracción();
-                this.desenfocarElementoInput();
-            }
+            this._cancelarConEscape(evento);
         });
 
         this._dibujarModelo();
@@ -198,6 +195,12 @@ export class VistaEditorMER {
                 handlearError(error, this);
             }
         }
+    }
+
+    borrarSeleccionadoConAtajo(evento: KeyboardEvent): void {
+        if (!evento.ctrlKey || evento.key !== "Delete" || !this._elementoSeleccionado) return;
+        evento.preventDefault();
+        this._borrarElemento(this._elementoSeleccionado);
     }
 
     cancelarInteracción() {
@@ -608,5 +611,18 @@ export class VistaEditorMER {
     private _relacionRenombrada(relacion: Relacion) {
         this._relacionesVisuales.get(relacion)?.actualizarNombre?.();
         this._inspector.actualizarInput(relacion.nombre());
+    }
+
+    private _cancelarConEscape(evento: KeyboardEvent): void {
+        if (evento.key !== "Escape") return;
+        this.finalizarInteracción();
+        this.desenfocarElementoInput();
+    }
+
+    private _borrarElemento(elemento: ElementoMER): void {
+        this.deseleccionar();
+        if (elemento.representaUnaEntidad()) this.solicitarConfirmaciónParaBorrarEntidad(elemento as Entidad);
+        if (elemento.representaUnaRelación()) this.borrarRelación(elemento as Relacion);
+        if (elemento.representaUnAtributo()) this.borrarAtributo(elemento as Atributo, this._getEntidadDelAtributo(elemento as Atributo));
     }
 }

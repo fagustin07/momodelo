@@ -235,6 +235,46 @@ describe("[MER] Vista Modelo tests", () => {
         expect(elementoPirata).toHaveClass("seleccionado");
     });
 
+    it("Cuando se presiona Ctrl+Supr con una entidad seleccionada, entonces se borra", () => {
+        const [elementoPirata] = getElementoEntidades();
+        fireEvent.click(elementoPirata);
+
+        fireEvent.keyDown(campoNombreDe(elementoPirata), {key: "Delete", ctrlKey: true});
+
+        expect(vistaEditorMER.modeloER.entidades).toHaveLength(0);
+        expect(getElementoEntidades()).toHaveLength(0);
+    });
+
+    it("Cuando se presiona Ctrl+Supr con un atributo seleccionado, entonces se borra solo el atributo", () => {
+        const [elementoEntidad] = getElementoEntidades();
+        const atributoNombre = agregarAtributoEn(elementoEntidad, "nombre");
+        fireEvent.click(atributoNombre);
+
+        fireEvent.keyDown(atributoNombre, {key: "Delete", ctrlKey: true});
+
+        expect(entidad.atributos()).toHaveLength(0);
+        expect(vistaEditorMER.modeloER.entidades).toHaveLength(1);
+    });
+
+    it("Cuando se presiona Supr sin Ctrl con una entidad seleccionada, entonces no se borra", () => {
+        const [elementoPirata] = getElementoEntidades();
+        fireEvent.click(elementoPirata);
+
+        fireEvent.keyDown(campoNombreDe(elementoPirata), {key: "Delete"});
+
+        expect(vistaEditorMER.modeloER.entidades).toHaveLength(1);
+    });
+
+    it("Cuando se presiona Ctrl+Supr en la pestaña MR, entonces no se borra lo seleccionado en el MER", () => {
+        const [elementoPirata] = getElementoEntidades();
+        fireEvent.click(elementoPirata);
+        fireEvent.click(screen.getByRole("button", {name: "MR"}));
+
+        fireEvent.keyDown(document.body, {key: "Delete", ctrlKey: true});
+
+        expect(vistaEditorMER.modeloER.entidades).toHaveLength(1);
+    });
+
     it("Cuando se clickea en un atributo, entonces el mismo queda seleccionado", () => {
         const [elementoEntidad] = getElementoEntidades();
         const atributoNombre = agregarAtributoEn(elementoEntidad, "nombre");
